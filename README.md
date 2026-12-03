@@ -1,23 +1,25 @@
 # Katia Plugin Store
 
-Contrato inicial del catálogo de plugins de Katia.
+Contratos iniciales del catálogo y de publicación de plugins de Katia.
 
 ## Estado
 
-**Misión 008 — contrato de catálogo v1 (documentación y esquema).** Define los metadatos que el Store podrá mostrar y las reglas de revisión. No implementa una tienda web, API, instalación, descarga ni ejecución.
+**Misión 016 — separación entre solicitud del publicador y registro del catálogo.** Define qué puede enviar un cliente y qué campos debe generar el servidor. No implementa una tienda web, API, instalación, descarga ni ejecución.
 
-## Contrato
+## Contratos
 
-- Esquema: `schemas/catalog-entry.v1.schema.json`
+- Registro del catálogo: `schemas/catalog-entry.v1.schema.json`
+- Solicitud del publicador: `schemas/publisher-submission.v1.schema.json`
 - Guía: `docs/catalog-contract.md`
 - SDK compatible: `katia.plugin/v1`
 
 ## Principios
 
-- Solo los registros aprobados por el servicio de revisión pueden publicarse.
 - El cliente nunca puede asignar su propio estado de aprobación.
+- El servidor deriva la identidad del publicador desde el principal autenticado.
+- El servidor calcula hash y tamaño del archivo; no confía en valores declarados por el cliente.
+- El esquema del catálogo es una representación de servidor, no un esquema de entrada de publicación.
 - El catálogo no ejecuta código ni considera confiable un paquete por estar listado.
-- El hash SHA-256 identifica el archivo esperado; su verificación debe realizarse en el servidor antes de distribuirlo.
 - Los permisos se muestran como información y no se conceden automáticamente.
 - No almacenar secretos ni datos personales en metadatos públicos.
 
