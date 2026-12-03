@@ -2,7 +2,7 @@ name: Catalog schema checks
 
 on:
   push:
-    branches: ["main", "docs/**"]
+    branches: ["main", "docs/**", "security/**"]
   pull_request:
     branches: ["main"]
 
@@ -15,5 +15,5 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Parse catalog schema as JSON
-        run: node -e "JSON.parse(require('node:fs').readFileSync('schemas/catalog-entry.v1.schema.json', 'utf8'))"
+      - name: Parse every JSON schema
+        run: node -e "for (const file of require('node:fs').readdirSync('schemas').filter((name) => name.endsWith('.json'))) JSON.parse(require('node:fs').readFileSync('schemas/' + file, 'utf8'))"

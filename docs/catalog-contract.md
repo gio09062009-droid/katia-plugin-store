@@ -2,7 +2,33 @@
 
 ## Alcance
 
-Este documento define una representación estable de una entrada pública del catálogo. No define todavía endpoints ni una interfaz de usuario. El manifiesto del plugin sigue el contrato `katia.plugin/v1` del SDK.
+Este documento define una representación estable de una entrada del catálogo y una representación distinta para la solicitud de publicación de un usuario. No define todavía endpoints ni una interfaz de usuario. El manifiesto del plugin sigue el contrato `katia.plugin/v1` del SDK.
+
+## Dos representaciones, dos límites de confianza
+
+### Solicitud del publicador
+
+Esquema: `schemas/publisher-submission.v1.schema.json`.
+
+El cliente solo puede enviar:
+- `apiVersion: katia.store.submit/v1`.
+- `manifest`, sujeto a validación estructural y a `validatePluginManifest`.
+
+El archivo ZIP se envía como contenido binario separado del JSON. El cliente no declara el hash, tamaño final, publicador, propietario, estado de revisión ni fecha de aprobación.
+
+El servidor obtiene la identidad del publicador desde el principal autenticado y calcula el tamaño y SHA-256 leyendo el archivo recibido. No confía en metadatos declarados por el navegador.
+
+### Entrada del catálogo
+
+Esquema: `schemas/catalog-entry.v1.schema.json`.
+
+Es una representación de servidor que incluye:
+- Identidad y nombre público del publicador.
+- Manifiesto validado.
+- Digest, tamaño y tipo del paquete calculados por el servidor.
+- Estado de revisión administrado por el servicio.
+
+Este esquema describe el registro almacenado/devuelto; no debe reutilizarse como esquema de entrada de una solicitud de publicador. El backend debe rechazar campos de servidor enviados por el cliente.
 
 ## Identificadores
 
@@ -31,6 +57,7 @@ El publicador puede crear o actualizar su borrador, pero nunca puede asignar dir
 6. Una versión publicada debe ser inmutable. Una actualización crea una nueva versión.
 7. Una suspensión o revocación debe impedir nuevas instalaciones y descargas según la política del servicio.
 8. Los permisos son datos declarativos; nunca equivalen a consentimiento ni autorización efectiva.
+9. La identidad del publicador y el estado de revisión se derivan de registros confiables del servidor, no de la solicitud.
 
 ## Límites de confianza
 
@@ -40,10 +67,10 @@ No incluir URLs de descarga arbitrarias en el registro: el servicio debe resolve
 
 ## Flujo previsto
 
-`draft → pending → approved | rejected`
+`solicitud válida → draft/pending → approved | rejected`
 
 Un registro aprobado puede pasar a `suspended` por revocación o investigación. Volver a aprobar requiere una acción administrativa auditada. Las transiciones y permisos de cada actor se implementarán en el backend, no en el cliente.
 
 ## Estado de implementación
 
-Solo se han añadido documentación y un esquema de validación estructural. No existe todavía API de catálogo, almacenamiento, publicación, revisión administrativa ni descarga.
+Solo existen documentación y esquemas de validación estructural. No existe todavía API de catálogo, almacenamiento, publicación, revisión administrativa ni descarga.
