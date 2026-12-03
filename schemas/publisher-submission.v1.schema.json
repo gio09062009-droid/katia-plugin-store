@@ -51,6 +51,7 @@
         "permissions": {
           "type": "array",
           "uniqueItems": true,
+          "maxItems": 100,
           "items": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
@@ -89,6 +90,7 @@
               "requiredPermissions": {
                 "type": "array",
                 "uniqueItems": true,
+          "maxItems": 100,
                 "items": {
                   "type": "string",
                   "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$",
