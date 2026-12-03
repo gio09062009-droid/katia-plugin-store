@@ -74,3 +74,7 @@ Un registro aprobado puede pasar a `suspended` por revocación o investigación.
 ## Estado de implementación
 
 Solo existen documentación y esquemas de validación estructural. No existe todavía API de catálogo, almacenamiento, publicación, revisión administrativa ni descarga.
+
+## Límites de permisos del SDK
+
+El manifiesto v1 permite hasta 100 permisos declarados y hasta 100 permisos requeridos por acción. Los esquemas JSON de solicitud y catálogo aplican el mismo límite mediante `maxItems: 100`, para mantener la validación estructural alineada con el SDK.
