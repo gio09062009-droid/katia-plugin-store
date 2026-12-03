@@ -1,0 +1,19 @@
+name: Catalog schema checks
+
+on:
+  push:
+    branches: ["main", "docs/**"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-schema:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Parse catalog schema as JSON
+        run: node -e "JSON.parse(require('node:fs').readFileSync('schemas/catalog-entry.v1.schema.json', 'utf8'))"
